@@ -2,6 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
-html, body, #root { margin: 0; padding: 0; height: 100%; background: #0A0A0C; }
+html, body, #root { margin: 0; padding: 0; height: 100%; transition: background-color .25s ease; }
 ::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-thumb { background: rgba(255,255,255,.08); border-radius: 99px; }
+::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb, rgba(255,255,255,.08)); border-radius: 99px; }
+
+.row-hover:hover { background: rgba(255,255,255,.05); }
+[data-theme="light"] .row-hover:hover { background: rgba(20,16,8,.04); }
