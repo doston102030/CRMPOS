@@ -29,10 +29,19 @@ function loadJSON(key, fallback) {
   }
 }
 
+function loadTheme() {
+  try {
+    const raw = localStorage.getItem(THEME_KEY);
+    return JSON.parse(raw) === "light" ? "light" : "dark";
+  } catch {
+    return "dark";
+  }
+}
+
 const AppContext = createContext(null);
 
 export function AppProvider({ children }) {
-  const [themeMode, setThemeMode] = useState(() => loadJSON(THEME_KEY, "dark") || "dark");
+  const [themeMode, setThemeMode] = useState(loadTheme);
   const [settings, setSettings] = useState(() => loadJSON(SETTINGS_KEY, DEFAULT_SETTINGS));
   const [products, setProducts] = useState(PRODUCTS_INIT);
   const [categories, setCategories] = useState(CATS_INIT);
