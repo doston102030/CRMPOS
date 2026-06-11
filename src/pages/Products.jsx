@@ -65,7 +65,7 @@ function FilterPopover({ catFilter, setCatFilter, stockFilter, setStockFilter, c
   const active = catFilter !== "Barchasi" || stockFilter !== "Barchasi";
   return (
     <div className="relative" ref={ref}>
-      <button onClick={() => setOpen((v) => !v)} className="rounded-xl h-10 px-3.5 flex items-center gap-2 text-sm transition-colors" style={active ? { background: "rgba(201,162,75,.12)", border: `1px solid ${T.gold2}`, color: T.gold1 } : { ...glass(T), color: T.muted }}><Filter size={16} /> Filtr{active && <span className="rounded-full" style={{ width: 6, height: 6, background: T.gold1 }} />}</button>
+      <button onClick={() => setOpen((v) => !v)} className="rounded-xl h-10 px-3.5 flex items-center gap-2 text-sm transition-colors" style={active ? { background: T.accent, border: `1px solid ${T.gold2}`, color: T.gold1 } : { ...glass(T), color: T.muted }}><Filter size={16} /> Filtr{active && <span className="rounded-full" style={{ width: 6, height: 6, background: T.gold1 }} />}</button>
       {open && (
         <div className="absolute right-0 mt-1.5 z-40 rounded-xl p-3.5 w-64 space-y-3 shadow-2xl" style={{ ...glass(T), background: T.surfaceSolid }}>
           <Select label="Kategoriya" value={catFilter} onChange={setCatFilter} options={["Barchasi", ...categories]} />

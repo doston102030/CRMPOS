@@ -44,7 +44,7 @@ export default function Settings() {
         </Card>
         <Card className="p-5 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="rounded-xl flex items-center justify-center" style={{ width: 42, height: 42, background: "rgba(201,162,75,.12)" }}><Sparkles size={20} color={T.gold1} /></div>
+            <div className="rounded-xl flex items-center justify-center" style={{ width: 42, height: 42, background: T.accent }}><Sparkles size={20} color={T.gold1} /></div>
             <div><div className="font-semibold" style={{ color: T.text }}>AROMÉ POS</div><div className="text-xs" style={{ color: T.faint }}>Versiya 1.0 · Premium</div></div>
           </div>
           <button onClick={save} className="rounded-xl h-10 px-4 text-sm font-semibold active:scale-[0.98] transition-all" style={{ background: goldGrad(T), color: "#0A0A0C" }}>Saqlash</button>
